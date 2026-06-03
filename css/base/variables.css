@@ -1,0 +1,48 @@
+:root {
+  /* Common variables */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --transition-fast: 0.2s ease;
+  --transition-normal: 0.3s ease;
+  --transition-slow: 0.5s ease;
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-full: 9999px;
+
+  /* Theme color tokens - Light Mode by default */
+  --bg-color: #F8FAFC;
+  --primary-color: #4F46E5;
+  --secondary-color: #6366F1;
+  --accent-color: #06B6D4;
+  --success-color: #22C55E;
+  --danger-color: #EF4444;
+  --text-color: #0F172A;
+  --text-muted: #64748B;
+  --card-bg: #FFFFFF;
+  --border-color: #E2E8F0;
+  
+  --primary-glow: rgba(79, 70, 229, 0.15);
+  --accent-glow: rgba(6, 182, 212, 0.15);
+}
+
+[data-theme="dark"] {
+  /* Theme color tokens - Dark Mode */
+  --bg-color: #0F172A;
+  --primary-color: #818CF8;
+  --secondary-color: #6366F1;
+  --accent-color: #22D3EE;
+  --success-color: #22C55E;
+  --danger-color: #F87171;
+  --text-color: #F8FAFC;
+  --text-muted: #94A3B8;
+  --card-bg: #1E293B;
+  --border-color: #334155;
+  
+  --primary-glow: rgba(129, 140, 248, 0.25);
+  --accent-glow: rgba(34, 211, 238, 0.25);
+}

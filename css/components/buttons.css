@@ -1,0 +1,119 @@
+/* Base Button Style */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  transition: all var(--transition-normal);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  color: #FFFFFF;
+  box-shadow: 0 4px 14px var(--primary-glow);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px var(--primary-glow), 0 0 15px var(--accent-glow);
+  filter: brightness(1.05);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  color: var(--text-color);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-secondary:hover {
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+  background: rgba(79, 70, 229, 0.05);
+}
+
+.btn-success {
+  background-color: var(--success-color);
+  color: #FFFFFF;
+  box-shadow: 0 4px 10px rgba(34, 197, 94, 0.2);
+}
+
+.btn-success:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(34, 197, 94, 0.3);
+  filter: brightness(1.05);
+}
+
+.btn-danger {
+  background-color: var(--danger-color);
+  color: #FFFFFF;
+  box-shadow: 0 4px 10px rgba(239, 68, 68, 0.2);
+}
+
+.btn-danger:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(239, 68, 68, 0.3);
+  filter: brightness(1.05);
+}
+
+/* Large CTA Button */
+.btn-cta {
+  padding: 1rem 2.5rem;
+  font-size: 1.25rem;
+  border-radius: var(--radius-full);
+  letter-spacing: 0.05em;
+  background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+  color: #FFFFFF;
+  box-shadow: 0 8px 24px var(--primary-glow);
+  animation: pulse-glow 3s infinite;
+}
+
+.btn-cta:hover {
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: 0 12px 30px var(--primary-glow), 0 0 25px var(--accent-glow);
+}
+
+.btn-cta:active {
+  transform: translateY(-1px) scale(1.0);
+}
+
+/* Pulse animation for CTA */
+@keyframes pulse-glow {
+  0% {
+    box-shadow: 0 8px 24px var(--primary-glow);
+  }
+  50% {
+    box-shadow: 0 8px 24px var(--primary-glow), 0 0 15px var(--accent-glow);
+  }
+  100% {
+    box-shadow: 0 8px 24px var(--primary-glow);
+  }
+}
+
+/* Button ripple effect helper */
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  transform: scale(0);
+  animation: ripple-animation 0.6s linear;
+  background-color: rgba(255, 255, 255, 0.4);
+  pointer-events: none;
+}
+
+@keyframes ripple-animation {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}

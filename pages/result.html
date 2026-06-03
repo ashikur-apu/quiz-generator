@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Result Dashboard - BrainyQ</title>
+  <meta name="description" content="Detailed analysis of your quiz score, correct/wrong questions, and personalized AI review studies.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- CSS Link -->
+  <link rel="stylesheet" href="../css/main.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="theme-toggle" id="themeToggle" role="button" aria-label="Toggle dark mode" tabindex="0">
+      <button class="theme-toggle-btn light" aria-label="Light mode">☀️</button>
+      <button class="theme-toggle-btn dark" aria-label="Dark mode">🌙</button>
+      <div class="theme-slider"></div>
+    </div>
+    
+    <div class="brand">
+      <a href="welcome.html" class="brand" style="display: flex; gap: 0.75rem;">
+        <div class="logo-container">BQ</div>
+        <span class="brand-name">BrainyQ</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="result-container">
+      
+      <!-- HEADER / PERFORMANCE SUMMARY -->
+      <div class="card result-overview">
+        <div class="performance-header">
+          <span id="perfBadge" class="performance-badge">Good</span>
+          <h1 id="perfTitle" class="performance-title">Keep Practicing</h1>
+          <p id="perfDesc" class="performance-desc">Check out the detailed metrics and AI review below to focus on your weak areas.</p>
+        </div>
+
+        <div class="score-circle-wrapper">
+          <div class="score-circle">
+            <svg>
+              <circle cx="80" cy="80" r="70" class="score-circle-bg"></circle>
+              <circle cx="80" cy="80" r="70" class="score-circle-val" id="scoreProgressCircle"></circle>
+            </svg>
+            <div class="score-circle-text">
+              <span class="score-percentage" id="scorePercentage">0%</span>
+              <span class="score-label">Score</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- METRICS GRID -->
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-val" id="metricTotalQ">-</div>
+          <div class="metric-label">Total Qs</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val" id="metricCorrect" style="color: var(--success-color);">-</div>
+          <div class="metric-label">Correct</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val" id="metricWrong" style="color: var(--danger-color);">-</div>
+          <div class="metric-label">Wrong</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val" id="metricSkipped" style="color: #EAB308;">-</div>
+          <div class="metric-label">Skipped</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val" id="metricAccuracy">-</div>
+          <div class="metric-label">Accuracy</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val" id="metricTime">-</div>
+          <div class="metric-label">Time Taken</div>
+        </div>
+      </div>
+
+      <!-- AI REVIEW & SUGGESTIONS -->
+      <div class="card ai-review-card ai-review-section">
+        <h2 class="text-gradient" style="font-size: 1.5rem; font-weight: 800; display: flex; align-items: center; gap: 0.5rem;">
+          ✨ AI study Assistant Review
+        </h2>
+        
+        <div class="ai-feedback-block" id="aiFeedbackBlock">
+          <!-- Populated by JS -->
+          <p>Analyzing attempt and compiling study guide suggestions...</p>
+        </div>
+      </div>
+
+      <!-- DETAILED REVIEW QUESTIONS LIST -->
+      <div>
+        <h2 class="review-section-title">Question Review</h2>
+        <div id="reviewList">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- ACTIONS -->
+      <div class="result-actions">
+        <button id="btnTryAgain" class="btn btn-secondary">Try Again</button>
+        <button id="btnNewQuiz" class="btn btn-primary">New Quiz</button>
+      </div>
+
+    </div>
+  </main>
+
+  <script type="module" src="../js/pages/result.js"></script>
+</body>
+</html>

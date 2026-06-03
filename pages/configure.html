@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Configure Your Quiz - BrainyQ</title>
+  <meta name="description" content="Configure topics, difficulty levels, number of questions, and upload files to generate custom AI quizzes.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- CSS Link -->
+  <link rel="stylesheet" href="../css/main.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="theme-toggle" id="themeToggle" role="button" aria-label="Toggle dark mode" tabindex="0">
+      <button class="theme-toggle-btn light" aria-label="Light mode">☀️</button>
+      <button class="theme-toggle-btn dark" aria-label="Dark mode">🌙</button>
+      <div class="theme-slider"></div>
+    </div>
+    
+    <div class="brand">
+      <a href="welcome.html" class="brand" style="display: flex; gap: 0.75rem;">
+        <div class="logo-container">BQ</div>
+        <span class="brand-name">BrainyQ</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="configure-container">
+      <div class="config-header">
+        <h1 class="config-title">Configure Your Quiz</h1>
+        <p class="config-subtitle">Fill in the fields below to customize your AI quiz generation</p>
+      </div>
+
+      <div class="card config-card">
+        <form id="quizConfigForm" class="config-form" novalidate>
+          
+          <!-- API KEY TOGGLE / ACCORDION -->
+          <div class="api-key-section">
+            <div class="api-key-toggle-container">
+              <div>
+                <span style="font-weight: 700; font-size: 0.95rem;">Gemini API Settings</span>
+                <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.25rem;">Provide your own key or run in Demo Mode (simulated AI)</p>
+              </div>
+              <button type="button" id="btnToggleApiKey" class="btn btn-secondary" style="padding: 0.35rem 0.75rem; font-size: 0.8rem;">Configure Key</button>
+            </div>
+            
+            <div id="apiKeyInputWrapper" class="api-key-input-wrapper">
+              <label for="apiKey" class="form-label">Gemini API Key</label>
+              <input type="password" id="apiKey" class="form-input" placeholder="Paste your API key here (starts with AIza...)">
+              <span style="font-size: 0.75rem; color: var(--text-muted);">Stored securely in your local browser storage.</span>
+            </div>
+          </div>
+
+          <!-- QUIZ TOPIC -->
+          <div class="form-group">
+            <label for="quizTopic" class="form-label">Quiz Topic & Guidelines</label>
+            <textarea id="quizTopic" class="form-textarea" required placeholder="Enter topic, instructions, syllabus, learning objectives, or quiz requirements."></textarea>
+          </div>
+
+          <!-- FILE UPLOAD -->
+          <div class="form-group">
+            <label class="form-label">Upload Study Materials (Optional)</label>
+            <div id="dropzone" class="dropzone">
+              <div class="dropzone-icon">📁</div>
+              <p style="font-weight: 600;">Drag & drop your files here, or click to upload</p>
+              <p style="font-size: 0.75rem; color: var(--text-muted);">Supports PDF, DOCX, PPTX, TXT</p>
+              <input type="file" id="fileInput" multiple accept=".pdf,.docx,.pptx,.txt,.md" style="display: none;">
+            </div>
+            <div id="uploadedFilesList" class="file-list"></div>
+          </div>
+
+          <!-- DIFFICULTY LEVEL -->
+          <div class="form-group">
+            <label class="form-label">Difficulty Level</label>
+            <div class="selector-grid" id="difficultyGrid">
+              <div class="selector-card selected" data-value="Easy">
+                <span class="selector-card-title">Easy</span>
+                <span class="selector-card-desc">Basic recall</span>
+              </div>
+              <div class="selector-card" data-value="Medium">
+                <span class="selector-card-title">Medium</span>
+                <span class="selector-card-desc">Application & concepts</span>
+              </div>
+              <div class="selector-card" data-value="Hard">
+                <span class="selector-card-title">Hard</span>
+                <span class="selector-card-desc">Deep analysis</span>
+              </div>
+              <div class="selector-card" data-value="Expert">
+                <span class="selector-card-title">Expert</span>
+                <span class="selector-card-desc">Comprehensive mastery</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- QUESTION TYPE -->
+          <div class="form-group">
+            <label class="form-label">Question Type</label>
+            <div class="selector-grid" id="questionTypeGrid">
+              <div class="selector-card selected" data-value="Multiple Choice">
+                <span class="selector-card-title">Multiple Choice</span>
+                <span class="selector-card-desc">5 options per question</span>
+              </div>
+              <div class="selector-card" data-value="True/False">
+                <span class="selector-card-title">True/False</span>
+                <span class="selector-card-desc">Statements evaluation</span>
+              </div>
+              <div class="selector-card" data-value="Short Question">
+                <span class="selector-card-title">Short Question</span>
+                <span class="selector-card-desc">Typed descriptions</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- NUMBER OF QUESTIONS -->
+          <div class="form-group">
+            <label for="questionCount" class="form-label">Number of Questions</label>
+            <input type="number" id="questionCount" class="form-input" value="5" min="1" max="100" required>
+            <div id="countError" class="form-error-msg">Maximum 100 questions allowed.</div>
+          </div>
+
+          <!-- LANGUAGE PREFERENCE -->
+          <div class="form-group">
+            <label class="form-label">Language Preference</label>
+            <div class="selector-grid" id="languageGrid">
+              <div class="selector-card selected" data-value="English">
+                <span class="selector-card-title">English</span>
+              </div>
+              <div class="selector-card" data-value="Bangla">
+                <span class="selector-card-title">Bangla</span>
+              </div>
+              <div class="selector-card" data-value="English + Bangla">
+                <span class="selector-card-title">English + Bangla</span>
+                <span class="selector-card-desc">Bilingual items</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- GENERATE BUTTON -->
+          <div class="btn-generate-wrapper">
+            <div class="logo-generate">BQ</div>
+            <button type="submit" class="btn btn-primary btn-generate">Generate Quiz</button>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="../js/pages/configure.js"></script>
+</body>
+</html>

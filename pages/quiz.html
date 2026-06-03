@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz Attempt - BrainyQ</title>
+  <meta name="description" content="Attempt your generated quiz with a sticky live timer, auto-saving drafts, and instant evaluation.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- CSS Link -->
+  <link rel="stylesheet" href="../css/main.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="theme-toggle" id="themeToggle" role="button" aria-label="Toggle dark mode" tabindex="0">
+      <button class="theme-toggle-btn light" aria-label="Light mode">☀️</button>
+      <button class="theme-toggle-btn dark" aria-label="Dark mode">🌙</button>
+      <div class="theme-slider"></div>
+    </div>
+    
+    <div class="brand">
+      <div class="logo-container">BQ</div>
+      <span class="brand-name">BrainyQ</span>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="quiz-container">
+      
+      <!-- STICKY HEADER -->
+      <div class="quiz-sticky-header">
+        <div class="quiz-header-info">
+          <h2 id="quizTitle" class="quiz-header-title">Loading Quiz...</h2>
+          <div class="quiz-header-meta">
+            <span id="quizMetaInfo">Difficulty: - | Type: -</span>
+          </div>
+          <!-- Auto-save state indicator -->
+          <div class="autosave-status" id="autosaveStatus">
+            <span>⚡ Answers auto-saved</span>
+          </div>
+        </div>
+
+        <div class="quiz-timer-box" id="timerBox">
+          <span>⏱️</span>
+          <span id="timerDisplay">00:00:00</span>
+        </div>
+      </div>
+
+      <!-- QUESTIONS LIST -->
+      <form id="quizAttemptForm">
+        <div class="question-list" id="questionList">
+          <!-- Dynamically populated questions cards -->
+        </div>
+
+        <!-- SUBMIT BLOCK -->
+        <div class="quiz-actions">
+          <button type="button" id="btnOpenSubmitModal" class="btn btn-primary btn-submit-quiz">Submit Quiz</button>
+        </div>
+      </form>
+
+    </div>
+  </main>
+
+  <!-- CONFIRMATION SUBMIT MODAL -->
+  <div class="modal-overlay" id="submitModalOverlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">Submit Attempt?</h3>
+        <span class="modal-close" id="btnCancelModal">&times;</span>
+      </div>
+      <div class="modal-body">
+        <p>Are you sure you want to submit your answers? You cannot change your choices after submission.</p>
+        <p style="margin-top: 0.5rem; font-size: 0.85rem; color: var(--text-muted);" id="modalUnansweredCount"></p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="btnCancelModalAction">Go Back</button>
+        <button class="btn btn-success" id="btnConfirmSubmit">Yes, Submit</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="../js/pages/quiz.js"></script>
+</body>
+</html>

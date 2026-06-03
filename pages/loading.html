@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generating Quiz - BrainyQ</title>
+  <meta name="description" content="AI Quiz Generator is actively parsing files, understanding context, and generating questions.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- CSS Link -->
+  <link rel="stylesheet" href="../css/main.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="theme-toggle" id="themeToggle" role="button" aria-label="Toggle dark mode" tabindex="0">
+      <button class="theme-toggle-btn light" aria-label="Light mode">☀️</button>
+      <button class="theme-toggle-btn dark" aria-label="Dark mode">🌙</button>
+      <div class="theme-slider"></div>
+    </div>
+    
+    <div class="brand">
+      <div class="logo-container">BQ</div>
+      <span class="brand-name">BrainyQ</span>
+    </div>
+  </header>
+
+  <!-- Loading Screen Content -->
+  <main class="main-content">
+    <div class="loading-container">
+      
+      <div class="loader-wrapper">
+        <div class="rotating-ring"></div>
+        <div class="rotating-ring-accent"></div>
+        <div class="loader-inner-logo">BQ</div>
+      </div>
+
+      <h1 class="loading-title">Generating Quiz</h1>
+      
+      <div class="progress-bar-container">
+        <div id="progressBarFill" class="progress-bar-fill"></div>
+      </div>
+
+      <div class="loading-status-message">
+        <span id="statusMessage">Initializing AI engine...</span>
+        <span class="loading-dots" id="loadingDots">...</span>
+      </div>
+
+    </div>
+  </main>
+
+  <script type="module" src="../js/pages/loading.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+@import url('./base/variables.css');
+@import url('./base/reset.css');
+@import url('./layout/navbar.css');
+@import url('./components/buttons.css');
+@import url('./components/cards.css');
+@import url('./components/forms.css');
+@import url('./components/modals.css');
+@import url('./pages/welcome.css');
+@import url('./pages/configure.css');
+@import url('./pages/loading.css');
+@import url('./pages/quiz.css');
+@import url('./pages/result.css');
+
+/* Global adjustments */
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+}
+
+.main-content {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Common container classes */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}

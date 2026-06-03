@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome to BrainyQ - AI Quiz Generator</title>
+  <meta name="description" content="Generate highly customized academic quizzes with explanations using Gemini AI. Select your topic, upload files, and attempt instantly.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- CSS Link -->
+  <link rel="stylesheet" href="../css/main.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="theme-toggle" id="themeToggle" role="button" aria-label="Toggle dark mode" tabindex="0">
+      <button class="theme-toggle-btn light" aria-label="Light mode">☀️</button>
+      <button class="theme-toggle-btn dark" aria-label="Dark mode">🌙</button>
+      <div class="theme-slider"></div>
+    </div>
+    
+    <div class="brand">
+      <div class="logo-container">BQ</div>
+      <span class="brand-name">BrainyQ</span>
+    </div>
+  </header>
+
+  <!-- Welcome Container -->
+  <main class="main-content">
+    <div class="welcome-container">
+      <div class="welcome-logo-large">BQ</div>
+      <h1 class="welcome-heading">Hello, Students</h1>
+      <p class="welcome-subheading">Are You Ready?</p>
+      
+      <div class="welcome-cta">
+        <button id="btnLetsGo" class="btn btn-cta">Let's Go</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- JS Module Entrypoint -->
+  <script type="module" src="../js/pages/welcome.js"></script>
+</body>
+</html>
